@@ -28,19 +28,6 @@ services:
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
 
-  # MinIO Object Storage - Production Container
-  minio:
-    container_name: pandatales_minio_prod
-    restart: always
-    environment:
-      # Use strong credentials in production (set via .env.prod)
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER}  # Required in production - set in .env.prod
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}  # Required in production - set in .env.prod
-    # Expose ports only if needed (remove console port 9001 in locked-down environments)
-    ports:
-      - "${MINIO_API_PORT:-9000}:9000"
-      - "${MINIO_CONSOLE_PORT:-9001}:9001"
-
   backend:
     container_name: pandatales_backend_prod
     restart: always
